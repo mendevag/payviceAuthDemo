@@ -8,8 +8,9 @@ class BackBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
       children: [
-        const SizedBox(width: 8), // Add some spacing to the left
+        const SizedBox(width: 24), // Add some spacing to the left
         Container(
           decoration: const BoxDecoration(
             shape: BoxShape.circle,
@@ -24,7 +25,7 @@ class BackBtn extends StatelessWidget {
           ),
           child: Center(
             child: IconButton(
-              icon: const Icon(Icons.arrow_back_ios, color: Colors.black54),
+              icon: const Icon(Icons.arrow_back_ios, color: Colors.black87),
               onPressed: () {
                 Get.offAll(() =>const LoginScreen());
               },

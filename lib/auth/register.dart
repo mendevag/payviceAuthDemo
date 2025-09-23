@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:payvice_auth/auth/components/back_btn.dart';
@@ -48,14 +50,16 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
       password: passwordController.text,
     );
 
-    bool response = await AuthHelper.createUser(model);
+    
+    String response = await AuthHelper.createUser(model);
+
 
     setState(() {
       isLoading = false;
     });
 
-    if (response == true) {
-      // ✅ Clear text fieldsemmanuel
+    if (response == '200' || response == '201') {
+      // Clear text fields.
       nameController.clear();
       emailController.clear();
       passwordController.clear();
@@ -72,8 +76,8 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
       );
 
       Get.to(() => const LoginScreen());
-    } else {
-      Get.snackbar('Register Error', '$response',
+    } else{
+      Get.snackbar('Register Error', response.substring(27,46),
           backgroundColor: Colors.red, colorText: Colors.white);
     }
   }
@@ -84,6 +88,7 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
         backgroundColor: const Color.fromARGB(255, 236, 240, 243),
         appBar: AppBar(
           automaticallyImplyLeading: false,
+          leadingWidth:75,
           centerTitle: true,
           toolbarHeight: 60,
           leading: const BackBtn(),
@@ -134,6 +139,7 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
                     CustomTextField(
                         label: "Password",
                         controller: passwordController,
+                        isPassword: true,
                         isObscure: true),
                     const SizedBox(height: 14),
                     Row(

@@ -33,7 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
 }
 
     setState(() {
-      isLoading = true; // ⏳ Show loading
+      isLoading = true; 
     });
 
     LogUser model = LogUser(
@@ -41,13 +41,13 @@ class _LoginScreenState extends State<LoginScreen> {
       password: passwordController.text,
     );
 
-    bool response = await AuthHelper.loginUser(model);
+    String response = await AuthHelper.loginUser(model);
 
     setState(() {
       isLoading = false; 
     });
 
-    if (response == true) {
+    if (response == '200' || response == '201') {
       
       emailController.clear();
       passwordController.clear();
@@ -62,7 +62,7 @@ class _LoginScreenState extends State<LoginScreen> {
     else {
       Get.snackbar(
           'Error', 
-          "Failed to Login User",
+          response.substring(27,46),
           colorText: Colors.white,
           backgroundColor: Colors.red,
           icon: const Icon(Icons.error, color: Colors.white,),
@@ -123,7 +123,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     CustomTextField(
                         label: "Password",
                         controller: passwordController,
-                        isObscure: true),
+                        isObscure: true,
+                        isPassword: true,),
                     const SizedBox(height: 14),
                     Row(
                       children: [

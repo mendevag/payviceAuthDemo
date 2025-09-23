@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
 class CustomTextField extends StatefulWidget {
-  const CustomTextField({super.key, required this.label, required this.controller, required this.isObscure});
+  const CustomTextField({super.key, required this.label, required this.controller, required this.isObscure,  this.isPassword = false,});
   final String label;
   final TextEditingController controller;
   final bool isObscure;
+  final bool isPassword;
   
 
   @override
@@ -12,6 +13,7 @@ class CustomTextField extends StatefulWidget {
 }
 
 class _CustomTextFieldState extends State<CustomTextField> {
+  bool _obscure = true; 
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -23,9 +25,10 @@ class _CustomTextFieldState extends State<CustomTextField> {
           fontSize: 16,
           fontWeight: FontWeight.w500),),
         const SizedBox(height: 4),
-          TextField(
+          TextFormField(
             controller: widget.controller,
-            obscureText: widget.isObscure,
+            obscureText: widget.isPassword ? _obscure : false,
+            
             decoration: InputDecoration(
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
@@ -34,7 +37,18 @@ class _CustomTextFieldState extends State<CustomTextField> {
               filled: true,
               fillColor: Colors.grey[100],
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              suffixIcon: widget.isPassword
+              ? IconButton(
+                  icon: Icon(
+                    _obscure ? Icons.visibility : Icons.visibility_off,
+                  ),
+                  onPressed: () {
+                    setState(() => _obscure = !_obscure);
+                  },
+                )
+              : null,
             ),
+            
           ),
       ],
     );

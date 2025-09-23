@@ -8,7 +8,7 @@ import 'package:payvice_auth/config.dart';
 class AuthHelper {
   static var client = https.Client();
 
-  static Future<bool> createUser(User model) async{
+  static Future<String> createUser(User model) async{
     try {
       Map<String, String> requesHeaders ={
         'Content-Type': 'application/json',
@@ -22,18 +22,18 @@ class AuthHelper {
         RegisterModel registerResponse = RegisterModel.fromJson(json.decode(response.body));    
         User user = registerResponse.user;
         log("User Created: ${user.username}, Email: ${user.email}");
-        return true;
-      }else{
+        return response.statusCode.toString();
+      }else{  
         log(response.body);
-        return false;
+        return response.body;
       }
     } catch (e) {
        log("Error in createUser: ${e.toString()}");
-    return false;
+    return e.toString();
     }
   }
 
-  static Future<bool> loginUser(model) async{
+  static Future<String> loginUser(model) async{
     try {
       Map<String, String> requesHeaders ={
         'Content-Type': 'application/json',
@@ -45,13 +45,13 @@ class AuthHelper {
       await client.post(url,headers: requesHeaders, body: jsonBody);
 
       if(response.statusCode ==200 || response.statusCode ==201){
-        return true;
+        return response.statusCode.toString();
       }else{
-        return false;
+        return response.body;
       }
     } catch (e) {
       log("Error in LogIn: ${e.toString()}");
-      return false;
+      return e.toString();
     }
   }
 }
